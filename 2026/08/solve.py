@@ -19,6 +19,19 @@ class Parameters:
             n += 1
         return s
 
+    def query(self, i: int) -> str:
+        if i < len(self.seed):
+            return self.seed[i]
+        i -= len(self.seed)
+
+        n = 1
+        while i >= n:
+            i -= n
+            n += 1
+
+        ref = 2*n - 2 - i
+        return self.query(ref)
+        
 
 def read_input(test: bool):
     vals = []
@@ -39,7 +52,12 @@ def part1(test: bool = False):
 
 
 def part2(test: bool = False):
-    x = read_input(test=test)
+    p = read_input(test=test)
+    p.start += 100000000000000
+
+    s = [p.query(i) for i in range(p.start-1, p.start + p.length - 1)]
+    password = "".join(s)
+    print(password)
 
 
 if __name__ == "__main__":
